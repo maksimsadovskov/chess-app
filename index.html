@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kids-chess-board</title>
+    <!-- Telegram Web App SDK -->
+    <script>
+      // Безопасная загрузка Telegram Web App SDK
+      (function() {
+        try {
+          var script = document.createElement('script');
+          script.src = 'https://telegram.org/js/telegram-web-app.js';
+          script.async = true;
+          script.onerror = function() {
+            console.warn('Не удалось загрузить Telegram Web App SDK');
+          };
+          document.head.appendChild(script);
+        } catch (e) {
+          console.warn('Ошибка при загрузке Telegram Web App SDK:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div style="padding: 20px; text-align: center;">
+        <p>Загрузка приложения...</p>
+      </div>
+    </div>
+    <!-- Vite автоматически заменит этот путь на собранный файл при сборке -->
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Обработка ошибок загрузки
+      window.addEventListener('error', function(e) {
+        console.error('❌ Ошибка загрузки:', e.message, e.filename);
+      });
+    </script>
+  </body>
+</html>

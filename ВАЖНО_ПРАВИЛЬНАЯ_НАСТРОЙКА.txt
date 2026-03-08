@@ -1,0 +1,42 @@
+====================================
+  ВАЖНО: ПРАВИЛЬНАЯ НАСТРОЙКА
+====================================
+
+❌ НЕ ДОБАВЛЯЙТЕ WEB_APP_URLS В NETLIFY!
+
+✅ В NETLIFY уже всё правильно:
+   - VITE_BACKEND_URL = https://kids-chess-backend-production.up.railway.app
+   Это всё, что нужно в Netlify!
+
+✅ WEB_APP_URLS должна быть в RAILWAY:
+   - Открой Railway Dashboard
+   - Проект: kids-chess-backend
+   - Variables → Add variable
+   - Key: WEB_APP_URLS
+   - Value: https://kids-chess-board.netlify.app
+   
+   Это нужно для CORS на backend!
+
+====================================
+  ЧТО ГДЕ НАСТРАИВАТЬ
+====================================
+
+📦 NETLIFY (Frontend):
+   ✅ VITE_BACKEND_URL = https://kids-chess-backend-production.up.railway.app
+   (Уже настроено - всё правильно!)
+
+🔧 RAILWAY (Backend):
+   ⚠️ WEB_APP_URLS = https://kids-chess-board.netlify.app
+   (Нужно добавить в Railway, не в Netlify!)
+
+====================================
+  ПОЧЕМУ ТАК?
+====================================
+
+- VITE_BACKEND_URL в Netlify - это для frontend,
+  чтобы он знал, куда обращаться за данными.
+
+- WEB_APP_URLS в Railway - это для backend CORS,
+  чтобы backend разрешал запросы с frontend.
+
+====================================

@@ -1,0 +1,67 @@
+====================================
+  ФИНАЛЬНЫЕ ШАГИ ДЛЯ TELEGRAM
+====================================
+
+✅ ШАГ 1: Backend задеплоен на Railway
+   URL: https://kids-chess-backend-production.up.railway.app
+   Статус: ACTIVE ✓
+
+✅ ШАГ 2: Переменная в Netlify настроена
+   VITE_BACKEND_URL = https://kids-chess-backend-production.up.railway.app ✓
+
+📝 ШАГ 3: Настроить переменную в Railway (CORS)
+   
+   В Railway Dashboard:
+   1. Открой проект "kids-chess-backend"
+   2. Перейди в раздел "Variables"
+   3. Добавь переменную:
+      Key: WEB_APP_URLS
+      Value: https://kids-chess-board.netlify.app
+   
+   Это нужно для CORS - чтобы frontend мог обращаться к backend.
+
+📝 ШАГ 4: Пересобрать и задеплоить Frontend
+   
+   В папке kids-chess-board выполни:
+   
+   npm run build
+   
+   Затем:
+   - Если настроен автодеплой из GitHub - сделай commit и push
+   - Или задеплой вручную через Netlify Dashboard
+   
+   После деплоя подожди 1-2 минуты, пока приложение обновится.
+
+📝 ШАГ 5: Проверить в Telegram
+   
+   1. Открой бота в Telegram
+   2. Нажми "🎮 Играть"
+   3. Должна открыться шахматная доска
+   4. Открой консоль (F12) - не должно быть ошибок ERR_CONNECTION_REFUSED
+
+====================================
+  ПРОВЕРКА
+====================================
+
+1. Проверь backend:
+   Открой: https://kids-chess-backend-production.up.railway.app/health
+   Должно вернуть: {"status":"ok"}
+
+2. Проверь API:
+   Открой: https://kids-chess-backend-production.up.railway.app/api/puzzle?level=kitten
+   Должно вернуть JSON с задачей
+
+3. Проверь CORS:
+   В Railway → Variables должно быть:
+   WEB_APP_URLS = https://kids-chess-board.netlify.app
+
+====================================
+  ЕСЛИ НЕ РАБОТАЕТ
+====================================
+
+1. Проверь консоль браузера (F12) в Telegram Web App
+2. Убедись, что backend URL правильный
+3. Проверь, что CORS настроен в Railway
+4. Убедись, что frontend пересобран и задеплоен
+
+====================================
