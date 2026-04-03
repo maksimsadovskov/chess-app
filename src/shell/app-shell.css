@@ -1,0 +1,146 @@
+/* Оболочка приложения: хедер + скролл + фиксированный футер */
+
+.app-shell-root {
+  --app-shell-header-h: 52px;
+  --app-shell-footer-h: 72px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0f0f12 0%, #1a1820 100%);
+  color: #ece8f0;
+}
+
+.app-shell-header {
+  flex-shrink: 0;
+  height: var(--app-shell-header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 12px;
+  padding-top: env(safe-area-inset-top, 0);
+  background: rgba(18, 18, 22, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 50;
+}
+
+.app-shell-header__slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.app-shell-header__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.app-shell-header__icon--fire {
+  color: #ff8a50;
+}
+
+.app-shell-header__icon--star {
+  color: #ffd54f;
+}
+
+.app-shell-header__icon--coin {
+  color: #e8c84a;
+}
+
+.app-shell-header__icon--cup {
+  color: #7ecbff;
+}
+
+.app-shell-header__val {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell-main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: calc(var(--app-shell-footer-h) + env(safe-area-inset-bottom, 0));
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-shell-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--app-shell-footer-h) + env(safe-area-inset-bottom, 0));
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding-top: 8px;
+  background: rgba(20, 20, 25, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 60;
+}
+
+.app-shell-footer__btn {
+  flex: 1;
+  max-width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.app-shell-footer__btn:active {
+  transform: scale(0.96);
+}
+
+.app-shell-footer__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.app-shell-footer__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.app-shell-footer__btn--active {
+  color: #fff;
+}
+
+.app-shell-footer__btn--active .app-shell-footer__icon {
+  filter: drop-shadow(0 0 8px rgba(255, 204, 0, 0.55));
+}
+
+.app-shell-footer__btn--play .app-shell-footer__icon {
+  width: 30px;
+  height: 30px;
+}
+
+.app-shell-footer__btn--play.app-shell-footer__btn--active .app-shell-footer__icon {
+  color: #ffd54f;
+}
+
+.app-shell-placeholder {
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.app-shell-placeholder__title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.app-shell-placeholder__hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}

@@ -1,12 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
+import type { OutputBundle } from 'rollup'
 
 // Плагин для удаления crossorigin из собранного HTML
 function removeCrossorigin(): Plugin {
   return {
     name: 'remove-crossorigin',
-    generateBundle(_options, bundle) {
+    generateBundle(_options: any, bundle: OutputBundle) {
       // Находим HTML файл в bundle
       const htmlFile = Object.keys(bundle).find(key => key.endsWith('.html'));
       if (htmlFile && bundle[htmlFile].type === 'asset') {
@@ -25,7 +26,7 @@ function removeCrossorigin(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), removeCrossorigin()],
-  base: '/', // Для Netlify оставляем '/'
+  base: '/', // Для Cloudflare Pages оставляем '/'
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

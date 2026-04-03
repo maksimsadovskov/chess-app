@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import App, { AppWithTicker } from './App.tsx'
 
 // Инициализация Telegram Web App
 declare global {
@@ -40,6 +40,21 @@ setTimeout(() => {
         if (window.Telegram.WebApp.expand) {
           window.Telegram.WebApp.expand();
         }
+        // После раскрытия viewport WebView пересчитывает layout — пересобираем DnG доски в App
+        window.setTimeout(() => {
+          try {
+            // В некоторых Telegram WebView конструктор Event может отсутствовать.
+            if (typeof Event === "function") {
+              window.dispatchEvent(new Event("kids-chess-viewport-stable"));
+              return;
+            }
+            const ev = document.createEvent("Event");
+            ev.initEvent("kids-chess-viewport-stable", false, false);
+            window.dispatchEvent(ev);
+          } catch {
+            // Не даем упасть приложению из-за служебного сигнала.
+          }
+        }, 350);
       } catch (error) {
         console.warn('Ошибка инициализации Telegram Web App:', error);
       }
@@ -62,13 +77,13 @@ setTimeout(() => {
       throw new Error('React не загружен');
     }
     
-    if (typeof App === 'undefined') {
+    if (typeof AppWithTicker === 'undefined') {
       throw new Error('App компонент не загружен');
     }
     
     // Убираем StrictMode, так как он может вызывать проблемы в WebView
     const root = createRoot(rootElement);
-    root.render(<App />);
+    root.render(<AppWithTicker />);
   } catch (error) {
     console.error('❌ Ошибка инициализации React:', error);
     const rootElement = document.getElementById('root');

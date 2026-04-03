@@ -1,0 +1,95 @@
+/* Подсказки «как ходит фигура»: SVG поверх доски, pointer-events: none — фигуры остаются интерактивными */
+
+/* Портал в document.body: не перехватывать drag/click даже при высоком z-index */
+.kids-teach-overlay-portal,
+.kids-teach-overlay-portal * {
+  pointer-events: none !important;
+}
+
+.kids-chess-board-wrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: visible;
+  z-index: 0;
+  /* fallback, если inline-style не задан: подсказка absolute совпадает с полем */
+  min-width: 320px;
+  min-height: 320px;
+}
+
+/* Выше слоя стрелок библиотеки (z-index 10 внутри react-chessboard) и фигур */
+.kids-teach-hints-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 200;
+  overflow: visible;
+}
+
+.kids-teach-hints-group {
+  /* ~0.7: линии не перекрывают важные детали; drag проходит (pointer-events: none на svg) */
+  opacity: 0.7;
+}
+
+.kids-teach-line {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Фаза 1: линия «прорастает» */
+.kids-teach-line--grow {
+  stroke-dasharray: var(--teach-len, 100px) var(--teach-len, 100px);
+  stroke-dashoffset: var(--teach-len, 100px);
+  animation: kidsTeachLineGrow 0.28s ease-out forwards;
+}
+
+@keyframes kidsTeachLineGrow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Фаза 2: «муравьи» */
+.kids-teach-line--march {
+  stroke-dasharray: 5px 11px;
+  stroke-dashoffset: 0;
+  animation: kidsTeachLineMarch 1.05s linear infinite;
+}
+
+@keyframes kidsTeachLineMarch {
+  to {
+    stroke-dashoffset: -16px;
+  }
+}
+
+/* Мишень на клетке назначения */
+.kids-teach-target-ring {
+  fill: none;
+  stroke: rgba(255, 215, 100, 0.65);
+  stroke-width: 2.2;
+  vector-effect: non-scaling-stroke;
+  animation: kidsTeachRingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes kidsTeachRingPulse {
+  0%,
+  100% {
+    stroke-opacity: 0.35;
+  }
+  50% {
+    stroke-opacity: 0.92;
+  }
+}
+
+.kids-teach-capture-icon {
+  font-size: 11px;
+  fill: rgba(255, 130, 70, 0.92);
+  filter: drop-shadow(0 0 3px rgba(255, 200, 120, 0.75));
+  pointer-events: none;
+}

@@ -1,0 +1,55 @@
+.kids-live-ticker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.kids-live-ticker-inner {
+  max-width: 960px;
+  width: calc(100% - 16px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(65, 88, 208, 0.9), rgba(200, 80, 192, 0.9));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: kidsLiveTickerSlide 0.4s ease-out;
+  pointer-events: auto;
+}
+
+.kids-live-ticker-icon {
+  font-size: 16px;
+}
+
+.kids-live-ticker-user {
+  font-weight: 600;
+  color: #fffb99;
+}
+
+.kids-live-ticker-message {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes kidsLiveTickerSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

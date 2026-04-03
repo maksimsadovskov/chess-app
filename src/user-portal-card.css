@@ -1,0 +1,122 @@
+.upc-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.upc-modal {
+  width: 320px;
+  max-width: 90vw;
+  background: radial-gradient(circle at top, #222a3f, #0b0d16);
+  border-radius: 16px;
+  padding: 16px 18px 14px;
+  color: #f8f9ff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  position: relative;
+  font-size: 14px;
+}
+
+.upc-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: #9ca3c7;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.upc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.upc-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #1a1830;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.upc-header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.upc-name {
+  font-weight: 600;
+}
+
+.upc-league {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.upc-section {
+  margin-top: 8px;
+}
+
+.upc-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9ca3c7;
+  margin-bottom: 2px;
+}
+
+.upc-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.upc-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.upc-sub {
+  font-size: 12px;
+  color: #c4c8ec;
+}
+
+.upc-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.upc-highfive {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #2dd4bf, #22c55e);
+  color: #072b1b;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.45);
+}
+
+.upc-highfive:disabled {
+  opacity: 0.7;
+  cursor: default;
+  box-shadow: none;
+}
+
